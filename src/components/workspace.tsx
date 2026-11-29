@@ -24,7 +24,7 @@ import { useFoldHeight } from "./hooks/use-fold-height";
 export function Workspace({ initialVideo, sourceAssistedVideo, urdu, recurrences, demoSource, demoPoster = "/media/bunny-poster.jpg", demoCredit = "Blender Foundation · 2008", onMediaLockChange, annotations,session,questions,onLeaveStudy }: { initialVideo: CaptionVideo; sourceAssistedVideo?: CaptionVideo; urdu: CaptionVideo | null; recurrences?: readonly RecurrenceAnnotation[]; demoSource: string; demoPoster?: string; demoCredit?: string; questions?:QuestionFile;onLeaveStudy?:()=>void;session?:StudySession; annotations?:CueAnnotations; onMediaLockChange?: (locked: boolean) => void }) {
   const { t, storageAvailable } = useViewerLanguage();
   const {profile, update: setProfile, storageError} = useCaptionProfile(session?profileNamespace(session):PROFILE_KEY,session?sessionDefaults(session):undefined);
-  const [demoExtendDisplay,setDemoExtendDisplay]=useState(false);
+  const [demoExtendDisplay,setDemoExtendDisplay]=useState(true);
   const extendDisplay=session?.extendDisplay??demoExtendDisplay;
   const [manualCondition, setCondition] = useState<Condition>("personalized"); const [showOriginal, setShowOriginal] = useState(false);
   const assigned=session?.sequence[session.sequenceIndex].condition;
@@ -34,7 +34,7 @@ export function Workspace({ initialVideo, sourceAssistedVideo, urdu, recurrences
   const data = sourceAssistedVideo ?? initialVideo; const source=demoSource;
   const rehearsal = useRehearsal({filmId:data.video_id,session});
   const { recording, startedAt, record } = rehearsal;
-  const currentTime = useRef(0); const seekNonce = useRef(0); const watchColumn = useRef<HTMLElement>(null); const [clock,setClock]=useState<PlaybackClock|null>(null),[researchOpen,setResearchOpen]=useState(false); useFoldHeight(watchColumn);
+  const currentTime = useRef(0); const seekNonce = useRef(0); const watchColumn = useRef<HTMLElement>(null); const [clock,setClock]=useState<PlaybackClock|null>(null),[mediaDuration,setMediaDuration]=useState<number|undefined>(undefined),[researchOpen,setResearchOpen]=useState(false); useFoldHeight(watchColumn);
   useEffect(() => { onMediaLockChange?.(startedAt !== null); }, [startedAt, onMediaLockChange]);
   const updateTime = useCallback((seconds: number) => { currentTime.current = seconds; rehearsal.setVideoTime(seconds); }, [rehearsal.setVideoTime]);
   useEffect(()=>{if(rehearsal.recorder?.resumed&&rehearsal.recorder.resumePosition>0)setSeekTo({seconds:rehearsal.recorder.resumePosition,nonce:++seekNonce.current,source:"system"})},[rehearsal.recorder]);
@@ -51,7 +51,7 @@ export function Workspace({ initialVideo, sourceAssistedVideo, urdu, recurrences
     <RecorderStatus allowExport={!session} recorder={rehearsal.recorder} error={rehearsal.error}/>
     {!session&&<PriorRehearsal prior={rehearsal.prior} openLog={rehearsal.openLog} onResume={()=>rehearsal.resumePrior()} onDiscard={()=>rehearsal.discardPrior()}/>}
     <div className="watch-layout"><section ref={watchColumn} className="watch-column" aria-label={t("workspace")}><div className="watch-heading"><h1><bdi lang="en">{data.title}</bdi><small><bdi lang="en">{demoCredit}</bdi></small></h1></div>
-      <VideoPlayer onClock={setClock} extendDisplay={extendDisplay} session={session} recorder={rehearsal.recorder} questions={questions} recording={recording} onTelemetry={rehearsal.telemetry} soundSettingsAllowed={!session||assigned==="personalized"} showTicks={session?.ticks??false} annotations={annotations} onApply={apply} poster={demoPoster} source={source} data={data} urdu={urdu} recurrences={recurrences} profile={viewerProfile} condition={condition} showOriginal={showOriginal} onOriginal={original} onTime={updateTime} onEvent={record} seekTo={seekTo} />
+      <VideoPlayer onClock={setClock} onDuration={setMediaDuration} extendDisplay={extendDisplay} session={session} recorder={rehearsal.recorder} questions={questions} recording={recording} onTelemetry={rehearsal.telemetry} soundSettingsAllowed={!session||assigned==="personalized"} showTicks={session?.ticks??false} annotations={annotations} onApply={apply} poster={demoPoster} source={source} data={data} urdu={urdu} recurrences={recurrences} profile={viewerProfile} condition={condition} showOriginal={showOriginal} onOriginal={original} onTime={updateTime} onEvent={record} seekTo={seekTo} />
       <div className="film-footnote"><Icon name="leaf" size={16}/><bdi lang="en">{initialVideo.title} · {demoCredit}</bdi><a href="#media-credits">{t("credits")}</a></div>
     </section></div>
     {!session&&<details className="research-tools" onToggle={e=>setResearchOpen(e.currentTarget.open)}><summary><span className="rt-title">{t("research")}</span><span className="rt-status">{recording?<span className="status-pill recording">{t("recording")}</span>:<span className="rt-quiet">{t("recorderOff")}</span>}<span className="rt-quiet">{t(condition==='personalized'?'personalized':'baseline')}</span></span></summary>
@@ -65,10 +65,10 @@ export function Workspace({ initialVideo, sourceAssistedVideo, urdu, recurrences
       <section className="rt-section" aria-labelledby="rt-condition"><h3 id="rt-condition">Caption condition</h3>
        <div className="condition-switch" role="group" aria-label="Research caption condition"><button aria-pressed={condition==='personalized'} onClick={()=>changeCondition('personalized')}>Personalized</button><button aria-pressed={condition==='baseline'} onClick={()=>changeCondition('baseline')}>Reference baseline</button></div>
        <label className="rt-check"><input type="checkbox" checked={demoExtendDisplay} onChange={e=>{setDemoExtendDisplay(e.target.checked);rehearsal.telemetry({type:"profile_change",video_s:currentTime.current,field:"extendDisplay",from:demoExtendDisplay,to:e.target.checked,source:"researcher"})}}/><span>Allow extra reading time for sound captions</span></label>
-       <p className="rt-help">May keep a sound caption visible for up to one second after the sound ends, stopping before another sound. This changes timing fidelity; source timings stay unchanged.</p>
+       <p className="rt-help">Extends short sound captions to at least 2 seconds (or longer for more text) when there is room, stopping before the next cue or media end. This changes timing fidelity; source timings stay unchanged.</p>
       </section>
       <section className="rt-section" aria-labelledby="rt-timeline"><h3 id="rt-timeline">Sound timeline</h3>
-       <CaptionTrackNotice data={data}/><SoundTimeline extendDisplay={extendDisplay} annotations={annotations} data={data} clock={clock} live={researchOpen} profile={profile} condition={condition} showOriginal={showOriginal} jump={jump}/>
+       <CaptionTrackNotice data={data}/><SoundTimeline extendDisplay={extendDisplay} minDisplaySeconds={!session && extendDisplay ? 2 : 0} requireShorter={!session} mediaDuration={mediaDuration} annotations={annotations} data={data} clock={clock} live={researchOpen} profile={viewerProfile} condition={condition} showOriginal={showOriginal} jump={jump}/>
       </section>
      </div>
      <section className="rt-section rt-wide" aria-labelledby="rt-logs"><h3 id="rt-logs">Saved rehearsals</h3>

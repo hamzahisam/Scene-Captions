@@ -20,8 +20,9 @@ import { Icon } from "./icon";
 
 // Remembered across film switches: the player remounts per film, and resetting these made the layout jump.
 const layoutMemory={wide:false,collapsed:false};
-export function VideoPlayer({ onClock, source, data, urdu, recurrences, profile, extendDisplay=false, condition, showOriginal, onOriginal, onTime, onEvent, seekTo, onApply, annotations, onTelemetry=()=>{},recording=false,session,recorder,questions, soundSettingsAllowed=true,showTicks=true, poster = "/media/bunny-poster.jpg" }: {
+export function VideoPlayer({ onClock, onDuration, source, data, urdu, recurrences, profile, extendDisplay=false, condition, showOriginal, onOriginal, onTime, onEvent, seekTo, onApply, annotations, onTelemetry=()=>{},recording=false,session,recorder,questions, soundSettingsAllowed=true,showTicks=true, poster = "/media/bunny-poster.jpg" }: {
   onClock?: (clock: PlaybackClock) => void;
+  onDuration?: (seconds: number) => void;
   extendDisplay?:boolean;source: string; data: CaptionVideo | null; profile: CaptionProfile; condition: Condition; urdu: CaptionVideo | null; recurrences?: readonly RecurrenceAnnotation[];
   showOriginal: boolean; onOriginal: (enabled?:boolean,mode?:"toggle"|"hold") => void; onTime: (time: number) => void;
   onEvent: (event: StudyEvent) => void; seekTo: { seconds: number; nonce: number;source?:"participant"|"system"|"researcher" } | null;
@@ -32,6 +33,7 @@ export function VideoPlayer({ onClock, source, data, urdu, recurrences, profile,
   const playback = useVideoPlayback({ source, seekTo, onTime, onEvent });
   useEffect(() => { onClock?.(playback.clock); }, [onClock, playback.clock]);
   const { video, frame, ready, playing, error, waiting, duration, time, toggle } = playback;
+  useEffect(() => { if (duration > 0) onDuration?.(duration); }, [onDuration, duration]);
   const [settingsOpen,setSettingsOpen]=useState(false);
   const settingsButton=useRef<HTMLButtonElement>(null), settingsBar=useRef<HTMLButtonElement>(null);
   const [feedback, setFeedback] = useState<HTMLDivElement | null>(null);

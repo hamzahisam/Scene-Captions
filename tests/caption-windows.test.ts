@@ -59,3 +59,26 @@ test('dialogue blocks extension into speech and rate describes actual fallback w
  const fallback=cue('fallback',0,1,'x'.repeat(100));fallback.grid['2-2']='x'.repeat(10);
  const w=resolveCaptionWindows(data([fallback]),profile,'personalized',false,true)[0];assert.equal(w.caption.detail,2);assert.equal(w.display_end_s,1);assert.equal(w.caption.cps,10);assert.equal(w.caption.overLimit,false);
 });
+
+test('minimum 2s readable window extends short cues, gives more time for longer text, and caps at next cue and media end',()=>{
+ const short=cue('short',1,2,'[Wings flap.]');
+ const exactGap=cue('exactGap',351.332,352.332,'[Sound.]');
+ const exactNext=cue('exactNext',353.332,354.5,'[Next.]');
+ const longer=cue('longer',5,5.5,'x'.repeat(60));
+ const readable=cue('readable',12,15.5,'[Calm music plays.]');
+ const adjacent=cue('adj',16,17,'[A bird chirps.]');
+ const next=cue('next',17,18,'[Next.]');
+ const final=cue('final',359.2,359.8,'[Poop splats.]');
+ const d=data([short,longer,readable,adjacent,next,exactGap,exactNext,final],360);
+ const windows=resolveCaptionWindows(d,{...profile,adaptive:false},'personalized',false,true,undefined,true,2);
+ assert.equal(windows[0].start_s,1);
+ assert.equal(windows[0].display_end_s,3);
+ assert.equal(windows[1].start_s,5);
+ assert.equal(windows[1].display_end_s,8);
+ assert.equal(windows[2].display_end_s,15.5);
+ assert.equal(windows[3].display_end_s,17);
+ assert.equal(windows[5].display_end_s,353.332);
+ assert.equal(windows[7].display_end_s,360);
+ const shorterMedia=resolveCaptionWindows(d,{...profile,adaptive:false},'personalized',false,true,undefined,true,2,359.9);
+ assert.equal(shorterMedia[7].display_end_s,359.9);
+});

@@ -74,8 +74,8 @@ export function CaptionExperience({ clock, data, urdu, duration, profile, condit
   const labels = useMemo(() => !track.locked && recurrences && track.data
     ? verifiedRecurrenceLabels(track.data.cues, recurrences, track.language) : undefined,
     [track.locked, track.data, track.language, recurrences]);
-  const windows = useMemo(() => track.data ? resolveCaptionWindows((track.locked ? track.data : musicTrack(track.data, profile.musicWording, track.language))!, profile, condition, original, extendDisplay, labels, !session) : [],
-    [track.data, profile, condition, original, extendDisplay, labels, session]);
+  const windows = useMemo(() => track.data ? resolveCaptionWindows((track.locked ? track.data : musicTrack(track.data, profile.musicWording, track.language))!, profile, condition, original, extendDisplay, labels, !session, !session && extendDisplay ? 2 : 0, duration) : [],
+    [track.data, track.locked, profile, condition, original, extendDisplay, labels, session, duration]);
   const dialogue = track.data?.dialogue ?? [];
   const active = captionsAt(available ? windows : [], available ? dialogue : [], time);
   const hasActive = Boolean(active.sound.length || active.dialogue.length);

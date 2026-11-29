@@ -126,18 +126,24 @@ export type CaptionWindow = {
 };
 
 /** Derived viewing windows only; source cues and baseline/Original timings stay immutable. */
-export function resolveCaptionWindows(data: CaptionVideo, profile: CaptionProfile, condition: Condition, showOriginal = false, extendDisplay = false, recurrenceLabels?: ReadonlyMap<string, string>, requireShorter = false): CaptionWindow[] {
+export function resolveCaptionWindows(data: CaptionVideo, profile: CaptionProfile, condition: Condition, showOriginal = false, extendDisplay = false, recurrenceLabels?: ReadonlyMap<string, string>, requireShorter = false, minDisplaySeconds = 0, mediaDuration?: number): CaptionWindow[] {
   const intervals = [...data.cues,...(data.dialogue || [])];
+  const effectiveDuration = mediaDuration !== undefined && mediaDuration > 0 ? Math.min(data.duration_seconds, mediaDuration) : data.duration_seconds;
   return data.cues.map(cue => {
     let ceiling = cue.end_s;
     if (extendDisplay && condition !== "baseline" && !showOriginal) {
       // A sound still active at this source end blocks any added display time.
       const occupied = intervals.some(other => other !== cue && other.start_s < cue.end_s && other.end_s >= cue.end_s);
       const nextStart = intervals.reduce((next,other)=>other !== cue && other.start_s >= cue.end_s ? Math.min(next,other.start_s) : next,Infinity);
-      if (!occupied) ceiling = Math.max(cue.end_s, Math.min(cue.end_s + 1, data.duration_seconds, nextStart - 0.1));
+      if (!occupied) {
+        const maxExtension = minDisplaySeconds > 0 ? Infinity : cue.end_s + 1;
+        const nextBoundary = minDisplaySeconds > 0 ? nextStart : nextStart - 0.1;
+        ceiling = Math.max(cue.end_s, Math.min(maxExtension, effectiveDuration, nextBoundary));
+      }
     }
     const caption = resolveCaption(cue, profile, condition, showOriginal, ceiling - cue.start_s, recurrenceLabels?.get(cue.cue_id), requireShorter);
-    const display_end_s = Math.max(cue.end_s, Math.min(ceiling, cue.start_s + characterCount(caption.text) / profile.readingSpeed));
+    const targetDuration = Math.max(minDisplaySeconds, characterCount(caption.text) / profile.readingSpeed);
+    const display_end_s = Math.max(cue.end_s, Math.min(ceiling, cue.start_s + targetDuration));
     // Recalculate rate against the actual selected-text window, not the available gap.
     const selected = ceiling === cue.end_s ? caption : {...caption, cps: readingRate(caption.text, display_end_s - cue.start_s), overLimit: readingRate(caption.text, display_end_s - cue.start_s) > profile.readingSpeed + 1e-9};
     return {cue, caption:selected, start_s:cue.start_s, source_end_s:cue.end_s, display_end_s, extended:display_end_s > cue.end_s};
