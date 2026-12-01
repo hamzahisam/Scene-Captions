@@ -1,0 +1,35 @@
+async page => {
+  const assert = (ok, why) => { if (!ok) throw new Error(why); };
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto('http://localhost:3000/', {waitUntil:'commit'});
+  await page.waitForTimeout(500);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.locator('.film-card').filter({has:page.locator('input[value="hair-love"]')}).click();
+  await page.waitForFunction(() => document.querySelector('video')?.readyState >= 2);
+  const video=page.locator('video');
+  await video.evaluate(v=>{v.pause();v.currentTime=88.5});
+  await page.waitForFunction(()=>!document.querySelector('video').seeking&&Math.abs(document.querySelector('video').currentTime-88.5)<.1);
+  const overlay=page.locator('.caption-overlay');
+  await overlay.waitFor();
+  const pic=page.locator('.viewer-picture');
+  const get=()=>Promise.all([overlay.boundingBox(),pic.boundingBox()]);
+  let [a,b]=await get();
+  const start={x:a.x,y:a.y};
+  await overlay.hover(); await page.mouse.down(); await page.mouse.move(a.x+a.width/2+35,a.y+a.height/2+24); await page.mouse.up();
+  let [m,area]=await get(); assert(Math.abs(m.x-start.x)>10&&Math.abs(m.y-start.y)>10,'mouse drag moved caption');
+  await overlay.focus(); await page.keyboard.press('ArrowRight');
+  let [k]=await get(); assert(Math.abs(k.x-m.x)>1,'keyboard moved caption');
+  const prof=JSON.parse(await page.evaluate(()=>localStorage.getItem('scenecaptions.profile.v1'))); assert(prof.positionX!==.5,'keyboard position saved');
+  await page.reload(); await page.waitForFunction(()=>document.querySelector('video')?.readyState>=2);
+  await video.evaluate(v=>{v.pause();v.currentTime=88.5}); await page.waitForFunction(()=>Math.abs(document.querySelector('video').currentTime-88.5)<.1&&!document.querySelector('video').seeking);
+  const restored=await overlay.boundingBox(); assert(Math.abs(restored.x-k.x)<5,'position restored after reload');
+  await page.locator('#settings-caption-language').selectOption('ur');
+  const text=await overlay.innerText(); assert(text.includes('اینجلا'),'Urdu dialogue rendered at real cue time');
+  await overlay.locator('.caption-reset').click();
+  const reset=await overlay.boundingBox(); assert(Math.abs(reset.x-(await pic.boundingBox()).x)<80,'reset returns to default bottom preset');
+  await page.setViewportSize({width:390,height:844}); await page.waitForTimeout(300);
+  let [resized,smallPic]=await get(); assert(resized.x>=smallPic.x-1&&resized.right<=smallPic.x+smallPic.width+1,'caption clamped on mobile width');
+  await page.screenshot({path:'/Users/hamza/runtimes/skill-setup/scenecaptions-viewer-browser/position-candidate-mobile.png'});
+  return {mouse:true,keyboard:true,storageReload:true,urdu:true,reset:true,mobileResize:true,physicalDevice:false};
+}

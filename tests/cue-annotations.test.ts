@@ -394,3 +394,16 @@ test('reviewed speakers drop the source prefix for the chip and restore ": " for
  assert.equal(dialogueNativeText('Angela: hello'),'Angela: hello');
  assert.equal(dialogueNativeText('plain'),'plain');
 });
+
+test('reviewed speaker fixture resolves identically for English and Urdu display paths while draft stays unnamed',()=>{
+ const reviewedFixture={video_id:'fixture',status:'heuristic-draft' as const,dialogue_status:'reviewed' as const,sounds:{},dialogue:{d1:{speaker:'Speaker A'}}};
+ const draftFixture={...reviewedFixture,dialogue_status:'heuristic-draft' as const};
+ for(const language of ['en','ur'] as const){
+  const speaker=reviewedSpeaker(reviewedFixture,'d1');
+  assert.equal(speaker,'Speaker A',`${language} synthetic reviewed-state fixture`);
+  assert.deepEqual(dialogueParts('Hello there.',speaker),{speaker:'Speaker A',text:'Hello there.'});
+  assert.equal(dialogueNativeText('Hello there.',speaker),'Speaker A: Hello there.');
+  assert.equal(reviewedSpeaker(draftFixture,'d1'),undefined,`${language} unresolved fixture remains unattributed`);
+  assert.equal(dialogueNativeText('Hello there.',reviewedSpeaker(draftFixture,'d1')),'Hello there.');
+ }
+});

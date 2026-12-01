@@ -96,7 +96,7 @@ export function CaptionExperience({ clock, data, urdu, duration, profile, condit
     ...display.dialogue.map(cue => ({
       cue_id: cue.cue_id, cue_type: "dialogue" as const, source_end_s: cue.end_s, display_end_s: cue.end_s,
       displayed_level: "original" as const, adapted: false, rule: sampleVisible ? "sample" : "none",
-      text: dialogueNativeText(cue.text, profile.speakerLabels && track.language === "en" ? reviewedSpeaker(annotations, cue.cue_id) : undefined),
+      text: dialogueNativeText(cue.text, profile.speakerLabels ? reviewedSpeaker(annotations, cue.cue_id) : undefined),
       sample: sampleVisible || undefined,
     })),
   ];
