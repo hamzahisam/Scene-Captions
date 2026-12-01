@@ -16,7 +16,7 @@ export function CaptionOverlay({ sound, dialogue, profile, annotations, sample, 
   annotations?: CueAnnotations;
   sample: boolean;
   language: ViewerLanguage;
-  onFitChange?: (element: HTMLDivElement | null) => void;
+  onFitChange?: (element: HTMLDivElement | null) => void | (() => void);
   onPositionChange?: (x: number, y: number) => void;
   onSoundPositionChange?: (x: number, y: number) => void;
   onDialoguePositionChange?: (x: number, y: number) => void;
@@ -25,10 +25,24 @@ export function CaptionOverlay({ sound, dialogue, profile, annotations, sample, 
 }) {
   const { t, language: interfaceLanguage } = useViewerLanguage();
   const overlay = useRef<HTMLDivElement>(null);
+  const fitCleanup = useRef<(() => void) | null>(null);
   const drag = useRef<{ pointerId: number; x: number; y: number; left: number; top: number } | null>(null);
   const pendingPoint = useRef<{ x: number; y: number } | null>(null);
-  const [, setDragging] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const hasVisibleContent = sound.length > 0 || dialogue.length > 0 || dragging;
   const moved = useRef(false);
+  const setOverlayRef = useCallback((node: HTMLDivElement | null) => {
+    if (!node) {
+      fitCleanup.current?.();
+      fitCleanup.current = null;
+      overlay.current = null;
+      return;
+    }
+    if (overlay.current === node) return;
+    fitCleanup.current?.();
+    overlay.current = node;
+    fitCleanup.current = onFitChange?.(node) ?? null;
+  }, [onFitChange]);
   const place = useCallback((x: number, y: number, save = false) => {
     const element = overlay.current;
     const picture = element?.closest<HTMLElement>(".viewer-picture");
@@ -52,6 +66,20 @@ export function CaptionOverlay({ sound, dialogue, profile, annotations, sample, 
     if (!element || !picture) return;
     const apply = () => {
       const rect = picture.getBoundingClientRect();
+      if (drag.current) {
+        const box = element.getBoundingClientRect();
+        const left = Math.max(0, Math.min(Math.max(0, rect.width - box.width), box.left - rect.left));
+        const top = Math.max(0, Math.min(Math.max(0, rect.height - box.height), box.top - rect.top));
+        element.style.left = `${left}px`;
+        element.style.top = `${top}px`;
+        element.style.right = "auto";
+        element.style.bottom = "auto";
+        element.style.margin = "0";
+        element.style.transform = "";
+        drag.current.left = left;
+        drag.current.top = top;
+        return;
+      }
       const isDefault = positionX === 0.5 && positionY === (profile.position === "bottom" ? 0.9 : 0.1);
       if (isDefault) {
         element.style.left = ""; element.style.top = ""; element.style.right = ""; element.style.bottom = ""; element.style.margin = ""; element.style.transform = "";
@@ -71,7 +99,7 @@ export function CaptionOverlay({ sound, dialogue, profile, annotations, sample, 
     observer.observe(picture);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [positionX, positionY, profile.position, place, sound, dialogue, language]);
+  }, [positionX, positionY, profile.position, hasVisibleContent]);
   const moveFrom = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (!drag.current || !overlay.current) return;
     const box = overlay.current.getBoundingClientRect();
@@ -81,7 +109,10 @@ export function CaptionOverlay({ sound, dialogue, profile, annotations, sample, 
     const top = Math.max(0, Math.min(Math.max(0, picture.height - box.height), drag.current.top + event.clientY - drag.current.y));
     moved.current ||= Math.abs(left - drag.current.left) > 1 || Math.abs(top - drag.current.top) > 1;
     place(left, top);
-    onFitChange?.(overlay.current);
+    drag.current.x = event.clientX;
+    drag.current.y = event.clientY;
+    drag.current.left = left;
+    drag.current.top = top;
   };
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 || !overlay.current) return;
@@ -126,26 +157,25 @@ export function CaptionOverlay({ sound, dialogue, profile, annotations, sample, 
     const picture = overlay.current.closest<HTMLElement>(".viewer-picture")?.getBoundingClientRect();
     if (!picture) return;
     place(rect.left - picture.left + move[0], rect.top - picture.top + move[1]);
-    onFitChange?.(overlay.current);
     persistCurrentPosition();
   };
   const resetPosition = (event: React.MouseEvent<HTMLButtonElement>) => { event.preventDefault(); event.stopPropagation(); onPositionChange?.(0.5, profile.position === "bottom" ? 0.9 : 0.1); };
   const isDefaultPosition = positionX === 0.5 && positionY === (profile.position === "bottom" ? 0.9 : 0.1);
   const savedPositionStyle = isDefaultPosition ? {} : { left: "0px", top: "0px", right: "auto", bottom: "auto", margin: "0" };
-  if (!sound.length && !dialogue.length) return null;
-  if (dialogue.length && profile.dialoguePosition !== "together" && profile.dialoguePosition !== profile.position) {
+  if (!sound.length && !dialogue.length && !dragging) return null;
+  if (profile.dialoguePosition !== "together" && profile.dialoguePosition !== profile.position) {
     return <>
       <CaptionOverlay sound={sound} dialogue={[]} profile={{...profile, dialoguePosition: "together"}} annotations={annotations} sample={sample} language={language} onFitChange={onFitChange} onPositionChange={onSoundPositionChange ?? onPositionChange} positionX={profile.positionX} positionY={profile.positionY} />
       <CaptionOverlay sound={[]} dialogue={dialogue} profile={{...profile, position: profile.dialoguePosition, dialoguePosition: "together"}} annotations={annotations} sample={false} language={language} onFitChange={onFitChange} onPositionChange={onDialoguePositionChange ?? onPositionChange} positionX={profile.dialoguePositionX} positionY={profile.dialoguePositionY} />
     </>;
   }
-  return <div ref={node => { overlay.current = node; onFitChange?.(node); }} lang={language} dir={language === "ur" ? "rtl" : "ltr"}
-    role="group" aria-label={language === "ur" ? "کیپشن کی جگہ بدلیں" : "Caption position"} tabIndex={0}
+  return <div ref={setOverlayRef} lang={language} dir={language === "ur" ? "rtl" : "ltr"}
+    role="group" aria-hidden={!sound.length && !dialogue.length || undefined} aria-label={language === "ur" ? "کیپشن کی جگہ بدلیں" : "Caption position"} tabIndex={!sound.length && !dialogue.length ? -1 : 0}
     onPointerDown={event => { if ((event.target as HTMLElement).closest(".caption-reset")) return; onPointerDown(event); }} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} onKeyDown={onKeyDown} onKeyUp={persistCurrentPosition}
     onBlur={event => { if (event.currentTarget.contains(event.relatedTarget as Node | null)) return; if (pendingPoint.current) { const point=pendingPoint.current; pendingPoint.current=null; onPositionChange?.(point.x,point.y); } }}
     style={{ "--caption-width": `${profile.width}%`, ...savedPositionStyle } as unknown as CSSProperties}
     className={`caption-overlay font-${profile.urduFont} ${profile.position} ${profile.size} backdrop-${profile.backdrop} color-${profile.textColor}${sample ? " caption-sample" : ""}`}>
-    <button type="button" className="caption-reset" onPointerDown={event => {event.preventDefault();event.stopPropagation();}} onClick={resetPosition} aria-label={language === "ur" ? "کیپشن کی جگہ دوبارہ رکھیں" : "Reset caption position"}>↺</button>
+    {(sound.length > 0 || dialogue.length > 0) && <button type="button" className="caption-reset" onPointerDown={event => {event.preventDefault();event.stopPropagation();}} onClick={resetPosition} aria-label={language === "ur" ? "کیپشن کی جگہ دوبارہ رکھیں" : "Reset caption position"}>↺</button>}
     {sample && <span className="sample-label" lang={interfaceLanguage} dir="auto">{t("sample")}</span>}
     {!!dialogue.length && <div className="dialogue-lines" role="group" aria-label={viewerText(language, "dialogue")}>
       {dialogue.map(cue => {
