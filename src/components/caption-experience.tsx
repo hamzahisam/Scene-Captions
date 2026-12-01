@@ -120,7 +120,9 @@ export function CaptionExperience({ clock, data, urdu, duration, profile, condit
       const image = picture.querySelector("video");
       if (image) {
         const height = picture.closest(":fullscreen") ? picture.clientHeight : image.offsetHeight;
-        picture.classList.toggle("caption-needs-room", height > 0 && element.offsetHeight + 16 > height);
+        const imageBounds = image.getBoundingClientRect(), captionBounds = element.getBoundingClientRect();
+        const overlapsPicture = captionBounds.right > imageBounds.left && captionBounds.left < imageBounds.right && captionBounds.bottom > imageBounds.top && captionBounds.top < imageBounds.bottom;
+        picture.classList.toggle("caption-needs-room", overlapsPicture && height > 0 && element.offsetHeight + 16 > height);
       }
     };
     update();

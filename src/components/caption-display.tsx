@@ -43,7 +43,16 @@ export function CaptionOverlay({ sound, dialogue, profile, annotations, sample, 
     if (!element || !picture) return;
     const apply = () => {
       const rect = picture.getBoundingClientRect();
-      place(profile.positionX * rect.width - element.offsetWidth / 2, profile.positionY * rect.height - element.offsetHeight / 2);
+      const isDefault = profile.positionX === 0.5 && profile.positionY === (profile.position === "bottom" ? 0.9 : 0.1);
+      if (isDefault) {
+        element.style.left = ""; element.style.top = ""; element.style.right = ""; element.style.bottom = ""; element.style.margin = ""; element.style.transform = "";
+      } else {
+        const left = Math.max(0, Math.min(rect.width - element.offsetWidth, profile.positionX * rect.width - element.offsetWidth / 2));
+        const top = Math.max(0, Math.min(rect.height - element.offsetHeight, profile.positionY * rect.height - element.offsetHeight / 2));
+        element.style.left = `${left}px`;
+        element.style.top = `${top}px`;
+        element.style.transform = "translate(-50%, -50%)";
+      }
     };
     apply();
     const observer = new ResizeObserver(apply);
@@ -94,19 +103,20 @@ export function CaptionOverlay({ sound, dialogue, profile, annotations, sample, 
     onFitChange?.(overlay.current);
     persistCurrentPosition();
   };
-  const resetPosition = () => { onPositionChange?.(0.5, 0.9); };
-  const savedPositionStyle = { left: `calc(${profile.positionX * 100}% - var(--caption-width) / 2)`, top: `calc(${profile.positionY * 100}% - 1rem)` } as CSSProperties;
+  const resetPosition = () => { onPositionChange?.(0.5, profile.position === "bottom" ? 0.9 : 0.1); };
+  const isDefaultPosition = profile.positionX === 0.5 && profile.positionY === (profile.position === "bottom" ? 0.9 : 0.1);
+  const savedPositionStyle = isDefaultPosition ? {} : { left: "0px", top: "0px" };
   if (!sound.length && !dialogue.length) return null;
   if (dialogue.length && profile.dialoguePosition !== "together" && profile.dialoguePosition !== profile.position) {
     return <>
-      <CaptionOverlay sound={sound} dialogue={[]} profile={{...profile, dialoguePosition: "together"}} annotations={annotations} sample={sample} language={language} onFitChange={onFitChange} />
-      <CaptionOverlay sound={[]} dialogue={dialogue} profile={{...profile, position: profile.dialoguePosition, dialoguePosition: "together"}} annotations={annotations} sample={false} language={language} />
+      <CaptionOverlay sound={sound} dialogue={[]} profile={{...profile, dialoguePosition: "together"}} annotations={annotations} sample={sample} language={language} onFitChange={onFitChange} onPositionChange={onPositionChange} />
+      <CaptionOverlay sound={[]} dialogue={dialogue} profile={{...profile, position: profile.dialoguePosition, dialoguePosition: "together"}} annotations={annotations} sample={false} language={language} onFitChange={onFitChange} onPositionChange={onPositionChange} />
     </>;
   }
   return <div ref={node => { overlay.current = node; onFitChange?.(node); }} lang={language} dir={language === "ur" ? "rtl" : "ltr"}
     role="group" aria-label={language === "ur" ? "کیپشن کی جگہ بدلیں" : "Caption position"} tabIndex={0}
     onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={event => { onPointerEnd(event); persistCurrentPosition(); }} onPointerCancel={onPointerEnd} onKeyDown={onKeyDown}
-    style={{ "--caption-width": `${profile.width}%`, ...savedPositionStyle } as CSSProperties}
+    style={{ "--caption-width": `${profile.width}%`, ...savedPositionStyle } as unknown as CSSProperties}
     className={`caption-overlay font-${profile.urduFont} ${profile.position} ${profile.size} backdrop-${profile.backdrop} color-${profile.textColor}${sample ? " caption-sample" : ""}`}>
     <button type="button" className="caption-reset" onPointerDown={event => event.stopPropagation()} onClick={resetPosition} aria-label={language === "ur" ? "کیپشن کی جگہ دوبارہ رکھیں" : "Reset caption position"}>↺</button>
     {sample && <span className="sample-label" lang={interfaceLanguage} dir="auto">{t("sample")}</span>}
