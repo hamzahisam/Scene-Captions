@@ -177,6 +177,7 @@ body:has(.watch-viewer) > .skip-link { display: none; }
 }
 
 .viewer-player .caption-overlay {
+  pointer-events: auto;
   touch-action: none;
   cursor: grab;
   user-select: none;
@@ -198,8 +199,9 @@ body:has(.watch-viewer) > .skip-link { display: none; }
 .viewer-player .caption-overlay .caption-reset {
   position: absolute;
   inset-inline-end: 0.25rem;
-  top: -1.5rem;
+  top: 0.25rem;
   min-block-size: 2.75rem;
   min-inline-size: 2.75rem;
   z-index: 3;
+  pointer-events: auto;
 }

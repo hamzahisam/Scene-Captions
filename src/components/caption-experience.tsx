@@ -143,7 +143,9 @@ export function CaptionExperience({ clock, data, urdu, duration, profile, condit
     </div>}
     {!native && <CaptionOverlay profile={profile} annotations={annotations} sample={sampleVisible}
       language={track.language} sound={display.sound} dialogue={display.dialogue} onFitChange={fit}
-      onPositionChange={(positionX, positionY) => onApply({ ...profile, positionX, positionY })} />}
+      onPositionChange={(positionX, positionY) => onApply({ ...profile, positionX, positionY })}
+      onSoundPositionChange={(positionX, positionY) => onApply({ ...profile, positionX, positionY })}
+      onDialoguePositionChange={(positionX, positionY) => onApply({ ...profile, dialoguePositionX: positionX, dialoguePositionY: positionY })} />}
     {!session && feedback && canAdapt && createPortal(
       <p className="adaptation-feedback"><span>{t(profile.adaptive ? "adaptOn" : "adaptOff")}</span>
         {adapted && <span className="adaptation-marker" title={t("shortenedLegend")}>▿ {t(sampleVisible ? "sampleShortened" : "shortened")}</span>}
