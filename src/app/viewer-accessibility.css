@@ -175,3 +175,31 @@ body:has(.watch-viewer) > .skip-link { display: none; }
 .watch-viewer:lang(ur) :is(p, label, legend, summary, option, .settings-bar-text, .dock-toggle-label) {
   unicode-bidi: plaintext;
 }
+
+.viewer-player .caption-overlay {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+}
+.viewer-player .caption-overlay:active { cursor: grabbing; }
+.viewer-player .caption-overlay:focus-visible { outline: 3px solid #e3ed8c; outline-offset: 3px; }
+.viewer-player .caption-overlay .caption-reset {
+  color: #fff;
+  background: #17171b;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.viewer-player .caption-overlay .caption-reset:focus-visible { outline: 3px solid #e3ed8c; outline-offset: 2px; }
+.viewer-player .caption-overlay .caption-reset {
+  position: absolute;
+  inset-inline-end: 0.25rem;
+  top: -1.5rem;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  z-index: 3;
+}

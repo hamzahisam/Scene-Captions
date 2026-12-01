@@ -84,6 +84,8 @@ export const profileSchema = z.object({
   speakerLabels: z.boolean().default(true),
   captionLanguage: z.enum(["en", "ur"]).default("en"),
   width: z.union([z.literal(70), z.literal(80), z.literal(90), z.literal(96)]).default(90),
+  positionX: z.number().min(0).max(1).default(0.5),
+  positionY: z.number().min(0).max(1).default(0.9),
   representation: z.enum(["descriptive", "plain", "onomatopoeic"]),
   announceCaptions:z.boolean().default(false),
   markShortened:z.boolean().default(false),
@@ -94,7 +96,7 @@ export const profileSchema = z.object({
   size: z.enum(["standard", "large", "extra-large"]), position: z.enum(["bottom", "top"]),
 });
 export type CaptionProfile = z.infer<typeof profileSchema>;
-export const DEFAULT_PROFILE: CaptionProfile = { musicWording: "source", dialoguePosition: "together", urduFont: "nastaliq", speakerLabels: true, detail: 2, expression: 2, adaptive: false, captionLanguage:"en", width:90, representation: "descriptive", size: "large", position: "bottom", readingSpeed:17,typeStyling:true,italicSound:false,backdrop:"solid",textColor:"white",shortcuts:true,pageWideShortcuts:false,announceCaptions:false,markShortened:false };
+export const DEFAULT_PROFILE: CaptionProfile = { musicWording: "source", dialoguePosition: "together", urduFont: "nastaliq", speakerLabels: true, detail: 2, expression: 2, adaptive: false, captionLanguage:"en", width:90, positionX:0.5, positionY:0.9, representation: "descriptive", size: "large", position: "bottom", readingSpeed:17,typeStyling:true,italicSound:false,backdrop:"solid",textColor:"white",shortcuts:true,pageWideShortcuts:false,announceCaptions:false,markShortened:false };
 
 export function activeCues(cues: CaptionCue[], seconds: number): CaptionCue[] {
   return cues.filter((cue) => cue.start_s <= seconds && seconds < cue.end_s);
