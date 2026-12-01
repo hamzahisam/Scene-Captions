@@ -162,13 +162,13 @@ export function CaptionOverlay({ sound, dialogue, profile, annotations, sample, 
   const resetPosition = (event: React.MouseEvent<HTMLButtonElement>) => { event.preventDefault(); event.stopPropagation(); onPositionChange?.(0.5, profile.position === "bottom" ? 0.9 : 0.1); };
   const isDefaultPosition = positionX === 0.5 && positionY === (profile.position === "bottom" ? 0.9 : 0.1);
   const savedPositionStyle = isDefaultPosition ? {} : { left: "0px", top: "0px", right: "auto", bottom: "auto", margin: "0" };
-  if (!sound.length && !dialogue.length && !dragging) return null;
   if (profile.dialoguePosition !== "together" && profile.dialoguePosition !== profile.position) {
     return <>
       <CaptionOverlay sound={sound} dialogue={[]} profile={{...profile, dialoguePosition: "together"}} annotations={annotations} sample={sample} language={language} onFitChange={onFitChange} onPositionChange={onSoundPositionChange ?? onPositionChange} positionX={profile.positionX} positionY={profile.positionY} />
       <CaptionOverlay sound={[]} dialogue={dialogue} profile={{...profile, position: profile.dialoguePosition, dialoguePosition: "together"}} annotations={annotations} sample={false} language={language} onFitChange={onFitChange} onPositionChange={onDialoguePositionChange ?? onPositionChange} positionX={profile.dialoguePositionX} positionY={profile.dialoguePositionY} />
     </>;
   }
+  if (!hasVisibleContent) return null;
   return <div ref={setOverlayRef} lang={language} dir={language === "ur" ? "rtl" : "ltr"}
     role="group" aria-hidden={!sound.length && !dialogue.length || undefined} aria-label={language === "ur" ? "کیپشن کی جگہ بدلیں" : "Caption position"} tabIndex={!sound.length && !dialogue.length ? -1 : 0}
     onPointerDown={event => { if ((event.target as HTMLElement).closest(".caption-reset")) return; onPointerDown(event); }} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} onKeyDown={onKeyDown} onKeyUp={persistCurrentPosition}
