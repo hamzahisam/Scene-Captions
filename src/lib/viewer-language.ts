@@ -54,7 +54,7 @@ const messages = {
   captionSettings: ["Caption settings", "کیپشن کی ترتیبات"],
   openSettings: ["Open caption settings", "کیپشن کی ترتیبات کھولیں"],
   closeSettings: ["Close caption settings", "کیپشن کی ترتیبات بند کریں"],
-  hideSettings: ["Hide", "چھپائیں"],
+  hideSettings: ["Hide caption settings", "کیپشن کی ترتیبات چھپائیں"],
   done: ["Done", "ہو گیا"],
   startError: ["Playback could not start. Try again.", "ویڈیو چل نہیں سکی۔ دوبارہ کوشش کریں۔"],
   loadError: ["The video could not load. Check your connection and try again.", "ویڈیو نہیں کھل سکی۔ اپنا انٹرنیٹ کنکشن دیکھ کر دوبارہ کوشش کریں۔"],

@@ -127,7 +127,7 @@ export function VideoPlayer({ onClock, onDuration, source, data, urdu, recurrenc
     <div className="sr-only" role="status">{shortcutNotice && `${t(shortcutNotice.field)} · ${t(shortcutNotice.label)}`}</div>
     <p id="video-description" className="sr-only">{t("videoDescription")}</p>
   </div>{docked&&<button type="button" className="dock-toggle" aria-expanded={!dockCollapsed} aria-controls="caption-settings"
-    aria-label={t(dockCollapsed ? "openSettings" : "closeSettings")} onClick={()=>toggleDock(!dockCollapsed)}>
+    aria-label={t(dockCollapsed ? "openSettings" : "hideSettings")} onClick={()=>toggleDock(!dockCollapsed)}>
     <Icon name="captions" size={20}/><span className="dock-toggle-label">{t(dockCollapsed ? "openSettings" : "hideSettings")}</span>
     <Icon name={dockCollapsed?"back":"arrow"} size={18}/></button>}<div className="settings-dock-wrap"><div ref={dock} className={`settings-dock${docked?" on":""}`}/></div></div>;
 }

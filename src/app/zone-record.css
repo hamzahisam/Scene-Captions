@@ -419,3 +419,55 @@ body:has(.watch-column) .workspace a,body:has(.watch-column) .film-library a,.rt
 /* Keyboard shortcuts read as keycaps. */
 .shortcut-help dl>div>:first-child{display:inline-block;min-width:32px;padding:4px 8px;font:500 13px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center;color:#f3f3f5;background:#2e2e33;border:1px solid #5a5a60;border-bottom-width:2px;border-radius:8px;white-space:nowrap}
 .shortcut-help dl>div{align-items:center;gap:16px}
+
+/* ======== Desktop only (1100px+): a more prominent, more spacious settings panel ======== */
+@media(min-width:1100px){
+  /* The Hide / Show control lives in the title row, outside the panel, in both states. */
+  .player-shell.docked .dock-toggle,.player-shell.docked.dock-collapsed .dock-toggle{top:-56px;right:0;min-height:48px;padding:0 16px;font-size:15px;background:#26262c;border:1px solid #8e8e94;border-radius:12px}
+  .player-shell.docked .dock-toggle:hover{background:#34343b;border-color:#f3f3f5}
+  .player-shell.docked:not(.dock-collapsed) .dock-head{padding-right:0}
+  .player-shell.docked{grid-template-columns:minmax(0,1fr) 436px}
+  .player-shell.docked .player-main{padding-right:24px}
+  .settings-dock.on{width:436px}
+
+  /* A clear card: lighter surface, stronger edge, generous padding. */
+  .caption-settings.docked{padding:28px 28px 36px;background:#1f1f25;border:1px solid #4a4a52;border-radius:16px}
+  .caption-settings.docked .dock-head h2{font-size:24px;line-height:1.25;margin:0}
+  .caption-settings.docked .settings-save-note{margin:8px 0 0;font-size:15px;line-height:1.5;color:#c9c9cf}
+
+  /* Spaced out: every group is its own block with a divider and room to breathe. */
+  .caption-settings.docked>*+*{margin-top:0}
+  .caption-settings.docked .caption-language-settings,
+  .caption-settings.docked .settings-preview,
+  .caption-settings.docked .dock-sound,
+  .caption-settings.docked .dock-note,
+  .caption-settings.docked .readability{margin-top:32px;padding-top:32px;border-top:1px solid #3a3a42}
+  .caption-settings.docked .caption-language-settings{margin-top:28px}
+  .caption-settings.docked h3,.caption-settings.docked .dock-legend{font-size:18px;font-weight:600;line-height:1.3;color:#f3f3f5;margin:0 0 12px}
+  .caption-settings.docked label{font-size:15px;font-weight:600;line-height:1.4}
+  .caption-settings.docked select{min-height:48px;margin-top:8px;margin-bottom:20px;font-size:16px;padding:0 12px}
+  .caption-settings.docked p,.caption-settings.docked .hint{font-size:15px;line-height:1.55;color:#c9c9cf;margin:0 0 16px;max-width:none}
+  .caption-settings.docked .hint{color:#b9b9c0;margin-top:-4px}
+  .caption-settings.docked fieldset+fieldset,.caption-settings.docked .amount-options,.caption-settings.docked .pace-options{margin-bottom:24px}
+  .caption-settings.docked .amount-options>label,.caption-settings.docked .seg>label{padding:12px 14px}
+  .caption-settings.docked .amount-options{gap:12px}
+  .caption-settings.docked .keep-up,.caption-settings.docked .settings-preview button{margin-top:8px}
+  .caption-settings.docked .accessibility-options{margin-top:32px;padding-top:32px;border-top:1px solid #3a3a42}
+  /* Readable even when unavailable. */
+  .caption-settings.docked .settings-preview button{min-height:48px;padding:0 20px;border-radius:12px}
+  .caption-settings.docked .settings-preview button:disabled{opacity:1;color:#a5a5ad;background:#26262c;border:1px dashed #6b6b72}
+}
+
+@media(min-width:1100px){
+  /* Fieldset legends sit on the border; make them block titles under the divider instead. */
+  .caption-settings.docked .dock-sound>legend,.caption-settings.docked .accessibility-options>legend{float:left;width:100%;padding:0;margin:0 0 12px}
+  .caption-settings.docked .dock-sound>legend+*,.caption-settings.docked .accessibility-options>legend+*{clear:both}
+  /* Language: two selects side by side saves a screen of scrolling. */
+  .caption-settings.docked .caption-language-settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:end}
+  .caption-settings.docked .caption-language-settings>:nth-child(1){grid-column:1;grid-row:1}
+  .caption-settings.docked .caption-language-settings>:nth-child(2){grid-column:1;grid-row:2;margin-bottom:12px}
+  .caption-settings.docked .caption-language-settings>:nth-child(3){grid-column:2;grid-row:1}
+  .caption-settings.docked .caption-language-settings>:nth-child(4){grid-column:2;grid-row:2;margin-bottom:12px}
+  .caption-settings.docked .caption-language-settings>:nth-child(n+5){grid-column:1/-1}
+  .caption-settings.docked .caption-language-settings>:nth-child(5){margin-top:4px}
+}
