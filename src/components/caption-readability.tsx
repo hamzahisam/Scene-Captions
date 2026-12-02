@@ -1,6 +1,6 @@
 "use client";
 
-import { DEFAULT_PROFILE } from "@/lib/captions";
+import { DEFAULT_PROFILE, presetCoordinates } from "@/lib/captions";
 import type { CaptionProfile } from "@/lib/captions";
 import { sizeLabels } from "@/lib/viewer-language";
 import { Icon } from "./icon";
@@ -20,11 +20,11 @@ export function CaptionReadability({ profile, onApply }: { profile: CaptionProfi
         {Object.entries(sizeLabels).map(([value, key]) => <option key={value} value={value}>{t(key)}</option>)}
       </select>
       <label htmlFor="position">{t("position")}</label>
-      <select id="position" value={profile.position} onChange={event => change("position", event.target.value as CaptionProfile["position"])}>
+      <select id="position" value={profile.position} onChange={event => { const position = event.target.value as CaptionProfile["position"]; const { x, y } = presetCoordinates(position); onApply({ ...profile, position, positionX: x, positionY: y }); }}>
         {(["bottom", "top"] as const).map(value => <option key={value} value={value}>{t(value)}</option>)}
       </select>
       <label htmlFor="dialogue-position">{language === "ur" ? "مکالمے کی جگہ" : "Dialogue position"}</label>
-      <select id="dialogue-position" value={profile.dialoguePosition} onChange={event => change("dialoguePosition", event.target.value as CaptionProfile["dialoguePosition"])}>
+      <select id="dialogue-position" value={profile.dialoguePosition} onChange={event => { const dialoguePosition = event.target.value as CaptionProfile["dialoguePosition"]; if (dialoguePosition === "together") { onApply({ ...profile, dialoguePosition }); return; } const { x, y } = presetCoordinates(dialoguePosition); onApply({ ...profile, dialoguePosition, dialoguePositionX: x, dialoguePositionY: y }); }}>
         <option value="together">{language === "ur" ? "آوازوں کے ساتھ" : "Together with sounds"}</option>
         <option value="top">{t("top")}</option><option value="bottom">{t("bottom")}</option>
       </select>
@@ -57,8 +57,8 @@ export function CaptionReadability({ profile, onApply }: { profile: CaptionProfi
         <p>{t("shortcutHelp")}</p>
       </fieldset>
       <button type="button" className="text-button" onClick={() => {
-        const { size, position, width, backdrop, textColor, italicSound } = DEFAULT_PROFILE;
-        onApply({ ...profile, size, position, width, backdrop, textColor, italicSound });
+        const { size, position, width, backdrop, textColor, italicSound, positionX, positionY, dialoguePositionX, dialoguePositionY } = DEFAULT_PROFILE;
+        onApply({ ...profile, size, position, width, backdrop, textColor, italicSound, positionX, positionY, dialoguePositionX, dialoguePositionY });
       }}><Icon name="reset" size={14} />{t("reset")}</button>
     </details>
   );

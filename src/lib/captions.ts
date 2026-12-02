@@ -173,3 +173,9 @@ export function formatTime(seconds: number): string {
   const safe = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
   return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, "0")}`;
 }
+
+/** Where a caption sits for a "top" or "bottom" preset. Choosing a preset must also reset the stored coordinates,
+ *  otherwise the old coordinate is read as a custom dragged position and the caption does not move. */
+export function presetCoordinates(position: "top" | "bottom") {
+  return { x: 0.5, y: position === "bottom" ? 0.9 : 0.1 };
+}
