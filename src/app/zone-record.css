@@ -471,3 +471,49 @@ body:has(.watch-column) .workspace a,body:has(.watch-column) .film-library a,.rt
   .caption-settings.docked .caption-language-settings>:nth-child(n+5){grid-column:1/-1}
   .caption-settings.docked .caption-language-settings>:nth-child(5){margin-top:4px}
 }
+
+/* ======== Phones and tablets (below 1100px): the same clear, spaced-out settings sheet ======== */
+@media(max-width:1099px){
+  .caption-settings:not(.docked){padding:24px 20px 28px;background:#1f1f25;border:1px solid #4a4a52;border-radius:16px}
+  .caption-settings:not(.docked) .settings-heading{align-items:center;gap:16px;margin:0}
+  .caption-settings:not(.docked) .settings-heading h2{font-size:22px;line-height:1.25;margin:0}
+  .caption-settings:not(.docked) .settings-save-note{margin:8px 0 0;font-size:15px;line-height:1.5;color:#c9c9cf}
+  /* Each group is its own block: divider above, room around it. */
+  .caption-settings:not(.docked) .caption-language-settings,
+  .caption-settings:not(.docked) .settings-preview,
+  .caption-settings:not(.docked) .dock-sound,
+  .caption-settings:not(.docked) .dock-note,
+  .caption-settings:not(.docked) .readability,
+  .caption-settings:not(.docked) .accessibility-options{margin-top:24px;padding-top:24px;border-top:1px solid #3a3a42}
+  .caption-settings:not(.docked) h3,.caption-settings:not(.docked) .dock-legend{font-size:18px;font-weight:600;line-height:1.3;color:#f3f3f5;margin:0 0 12px}
+  .caption-settings:not(.docked) label{font-size:15px;font-weight:600;line-height:1.4}
+  .caption-settings:not(.docked) select{min-height:48px;margin-top:8px;margin-bottom:16px;font-size:16px;padding:0 12px}
+  .caption-settings:not(.docked) p,.caption-settings:not(.docked) .hint{font-size:15px;line-height:1.55;color:#c9c9cf;margin:0 0 16px;max-width:none}
+  .caption-settings:not(.docked) .hint{color:#b9b9c0;margin-top:-4px}
+  .caption-settings:not(.docked) .amount-options{gap:12px;margin-bottom:20px}
+  .caption-settings:not(.docked) .amount-options>label,.caption-settings:not(.docked) .seg>label{padding:12px 14px}
+  .caption-settings:not(.docked) .amount-options legend{font-size:14px;font-weight:500;color:#b9b9c0;margin:0 0 8px;padding:0}
+  .caption-settings:not(.docked) .keep-up{margin-top:8px}
+  /* Legends become block titles under their divider (no line through the title). */
+  .caption-settings:not(.docked) .dock-sound>legend,.caption-settings:not(.docked) .accessibility-options>legend{float:left;width:100%;padding:0;margin:0 0 12px}
+  .caption-settings:not(.docked) .dock-sound>legend+*,.caption-settings:not(.docked) .accessibility-options>legend+*{clear:both}
+  /* A readable state even when unavailable. */
+  .caption-settings:not(.docked) .settings-preview button{min-height:48px;padding:0 20px;border-radius:12px;margin-bottom:12px}
+  .caption-settings:not(.docked) .settings-preview button:disabled{opacity:1;color:#a5a5ad;background:#26262c;border:1px dashed #6b6b72}
+}
+/* Tablets have room for the two language choices side by side. */
+@media(min-width:600px) and (max-width:1099px){
+  .caption-settings:not(.docked) .caption-language-settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:end}
+  .caption-settings:not(.docked) .caption-language-settings>:nth-child(1){grid-column:1;grid-row:1}
+  .caption-settings:not(.docked) .caption-language-settings>:nth-child(2){grid-column:1;grid-row:2;margin-bottom:12px}
+  .caption-settings:not(.docked) .caption-language-settings>:nth-child(3){grid-column:2;grid-row:1}
+  .caption-settings:not(.docked) .caption-language-settings>:nth-child(4){grid-column:2;grid-row:2;margin-bottom:12px}
+  .caption-settings:not(.docked) .caption-language-settings>:nth-child(n+5){grid-column:1/-1}
+}
+
+/* One divider between groups: the preview section's own bottom border would double it. */
+.caption-settings.docked .settings-preview,.caption-settings:not(.docked) .settings-preview{border-bottom:0;padding-bottom:0}
+@media(max-width:1099px){
+  /* The Done bar matches the sheet surface instead of a darker box. */
+  .caption-settings:not(.docked) .settings-done{bottom:-28px;margin:16px -20px -28px;padding:20px 20px 24px;background:linear-gradient(transparent,#1f1f25 30%)}
+}
