@@ -517,3 +517,8 @@ body:has(.watch-column) .workspace a,body:has(.watch-column) .film-library a,.rt
   /* The Done bar matches the sheet surface instead of a darker box. */
   .caption-settings:not(.docked) .settings-done{bottom:-28px;margin:16px -20px -28px;padding:20px 20px 24px;background:linear-gradient(transparent,#1f1f25 30%)}
 }
+
+/* Survey dialog: the watch-page token scope darkens --sage, which made the TLX endpoint labels ~1.4:1.
+   Restore light-on-dark text inside the dark survey surface. */
+.survey-dialog{--sage:#dadadc;--muted:#c9c9cf}
+.survey-dialog fieldset:has(.survey-segments) .range-labels{color:#dadadc}
