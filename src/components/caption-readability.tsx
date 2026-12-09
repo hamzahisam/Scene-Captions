@@ -57,8 +57,8 @@ export function CaptionReadability({ profile, onApply }: { profile: CaptionProfi
         <p>{t("shortcutHelp")}</p>
       </fieldset>
       <button type="button" className="text-button" onClick={() => {
-        const { size, position, width, backdrop, textColor, italicSound, positionX, positionY, dialoguePositionX, dialoguePositionY } = DEFAULT_PROFILE;
-        onApply({ ...profile, size, position, width, backdrop, textColor, italicSound, positionX, positionY, dialoguePositionX, dialoguePositionY });
+        const { size, position, width, backdrop, textColor, italicSound, positionX, positionY, dialoguePositionX, dialoguePositionY, dialoguePosition, urduFont, speakerLabels } = DEFAULT_PROFILE;
+        onApply({ ...profile, size, position, width, backdrop, textColor, italicSound, positionX, positionY, dialoguePositionX, dialoguePositionY, dialoguePosition, urduFont, speakerLabels });
       }}><Icon name="reset" size={14} />{t("reset")}</button>
     </details>
   );
