@@ -11,7 +11,7 @@
 7. **Pace and reading time (5 viewers).** Preferred pace was 15, 17, 20, 12 and 17 characters per second. Finished reading: Short 5/5, Medium plus extra time 5/5, Medium 3/5, Detailed 1/5. Pace and completion were recorded for the first five viewers only.
 8. **Music wording and the picture.** Music wording: instrument alone 0, mood 3, combined 5 of 8. While reading, 5 of 8 missed action, 2 did not, 1 was unsure.
 9. **Where it got hard.** All 8 said the box covered part of the apple. 6 of 8 chose the right language menu first time. The expert check found 27 problems, 3 major.
-10. **What F, G and H told us.** All three said fast bursts were too quick, were unsure what made some sounds ("oboe", "dull thud", "ears make a pop"), and wanted settings remembered and only selected sounds shown.
+10. **What viewers told us.** Three of the eight said fast bursts were too quick, were unsure what made some sounds ("oboe", "dull thud", "ears make a pop"), and wanted settings remembered and only selected sounds shown.
 11. **HCI frameworks.** Nielsen, Norman, Shneiderman, ISO 9241, WCAG 2.2 and inclusive design, each tied to something in the app. Implementing a principle is not proof it works for viewers.
 12. **Heuristic evaluation.** 27 problems: 3 major, 21 minor, 3 cosmetic. 66 features: 38 tested automatically, 21 checked by hand, 7 not yet checked. 2 of 3 major problems fixed, including survey label contrast 1.4 to 13.5:1. Expert inspection by the team with AI assistance, not user research.
 13. **Proposal.** Choice, Clarity and Control. Next: keep fast captions readable, move the box off the action, make the two language menus clearly different. A proposed framework, not a validated score.
