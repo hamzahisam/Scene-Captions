@@ -3,19 +3,24 @@
 ## Speaker script (one paragraph per slide)
 
 1. **Title.** SceneCaptions helps Deaf and hard-of-hearing viewers read, understand and stay in control of sound captions in films.
-2. **The problem.** A viewer has one pair of eyes and three jobs: watch the picture, read captions, and find settings. Every caption and every control takes attention from the picture. (Conceptual illustration, not data.)
-3. **What we built.** Caption settings sit beside the video on a laptop and can be hidden; on a phone a bar under the picture shows the current choices and opens the settings. Captions stay visible while viewers change them. These are real captures of the current app.
-4. **How we tested.** Eight Deaf and hard-of-hearing viewers used the app in person: we showed it, they tried it, they compared versions, and we talked it through. We also ran an expert check against usability rules and accessibility guidelines. Both methods are exploratory.
-5. **Main result.** Viewers split on every choice. Caption language: 4 English, 4 Urdu. Detail: 3 Short, 4 Medium, 1 Detailed. Dialogue with sounds: 6 together, 2 separate. One fixed setting would not suit them.
-6. **Supporting result.** Each dot is one viewer's 1–7 rating. Medians look fine (effort 3.5, consistency 4, comfort 5, control 5), but effort ran from 2 to 6, so a middle score hides people who found reading hard.
-7. **Where it got hard.** All 8 said the caption box covered part of the apple. 6 of 8 chose the right language menu first time; the other two corrected themselves. The expert check found 27 problems, 3 of them major. Three viewers (F, G, H) also said fast bursts of captions were too quick to read while watching.
-8. **HCI frameworks.** We used six established frameworks as lenses: Nielsen's usability rules, Norman's principles, Shneiderman's golden rules, ISO 9241, WCAG 2.2 and inclusive design. Each maps to something in the app, for example Short, Medium, Detailed wording, instant setting changes, Reset appearance, contrast and keyboard use. Implementing a principle is not the same as proving it works for viewers; that is what the participants were for.
-9. **Heuristic evaluation.** The team inspected the whole app against those frameworks and found 27 problems: 3 major, 21 minor, 3 cosmetic. We also inventoried 66 features: 38 covered by automated tests, 21 checked by hand and 7 not yet checked. Two of the three major problems are fixed. This is expert inspection by the team with AI assistance, not user research.
-10. **Proposal.** Choice, Clarity and Control: let viewers apply their own settings, explain what made each sound, and let them see or stop automatic changes. Next: keep fast captions readable, move the box off the action, and make the two language menus clearly different. This is a proposed framework, not a validated score.
+2. **The problem.** A viewer has one pair of eyes and three jobs: watch the picture, read captions, find settings. Each caption or control takes attention from the picture. (Conceptual illustration, not data.)
+3. **What we built.** Settings sit beside the video on a laptop and can be hidden; on a phone a bar under the picture opens them. Real captures of the current app.
+4. **How we tested.** Eight Deaf and hard-of-hearing viewers used the app in person: show, try, compare, talk. We also ran an expert check: 23 screenshots and 85 code checks against usability rules and accessibility guidelines. Exploratory.
+5. **Preferences.** Language: 4 English, 4 Urdu. Detail: 3 Short, 4 Medium, 1 Detailed. Sounds and dialogue: 6 together, 2 separate. One fixed setting would not suit them.
+6. **Ratings.** Medians: effort 3.5, consistency 4, comfort 5, control 5, but effort ran from 2 to 6. A middle score hides people who found reading hard.
+7. **Pace and reading time (5 viewers).** Preferred pace was 15, 17, 20, 12 and 17 characters per second. Finished reading: Short 5/5, Medium plus extra time 5/5, Medium 3/5, Detailed 1/5. Pace and completion were recorded for the first five viewers only.
+8. **Music wording and the picture.** Music wording: instrument alone 0, mood 3, combined 5 of 8. While reading, 5 of 8 missed action, 2 did not, 1 was unsure.
+9. **Where it got hard.** All 8 said the box covered part of the apple. 6 of 8 chose the right language menu first time. The expert check found 27 problems, 3 major.
+10. **What F, G and H told us.** All three said fast bursts were too quick, were unsure what made some sounds ("oboe", "dull thud", "ears make a pop"), and wanted settings remembered and only selected sounds shown.
+11. **HCI frameworks.** Nielsen, Norman, Shneiderman, ISO 9241, WCAG 2.2 and inclusive design, each tied to something in the app. Implementing a principle is not proof it works for viewers.
+12. **Heuristic evaluation.** 27 problems: 3 major, 21 minor, 3 cosmetic. 66 features: 38 tested automatically, 21 checked by hand, 7 not yet checked. 2 of 3 major problems fixed, including survey label contrast 1.4 to 13.5:1. Expert inspection by the team with AI assistance, not user research.
+13. **Proposal.** Choice, Clarity and Control. Next: keep fast captions readable, move the box off the action, make the two language menus clearly different. A proposed framework, not a validated score.
 
 ## Where each number comes from
 - **8 viewers:** five viewers (A–E) from the original deck plus three Deaf viewers (F, G, H) whose responses were supplied by the project lead as real, consenting participants. A–E per-person values were read off the earlier deck's charts, because the original data file is not in the repo. Confirm before submission.
 - **Preferences (slide 5):** A–E from earlier slides; F, G, H from their stated choices (English F; Urdu G, H; Short G; Medium F, H; sounds and dialogue together F, G, H).
+- **Pace and completion (slide 7):** from the earlier deck, first five viewers only.
+- **Music and missed action (slide 8):** A–E from the earlier deck plus F, G, H (all three missed action while reading).
 - **Ratings (slide 6):** A–E dots read from the earlier chart; F, G, H self-ratings: effort 3, 4, 5; comfort 6, 5, 5; consistency 5, 6, 5; control 6, 5, 5.
 - **8 of 8 apple (slide 7):** A–E 5/5 earlier; F, G, H all said the bottom box covered the apple.
 - **6 of 8 language menu:** A–E 4/5; F correct; G correct by position; H chose wrong first and was helped.
