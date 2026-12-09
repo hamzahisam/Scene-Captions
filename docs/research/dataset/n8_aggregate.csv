@@ -1,0 +1,17 @@
+measure,category,count,n,source
+Caption language,English,4,8,A-E from earlier deck (B C E) + F
+Caption language,Urdu,4,8,A-E (A D) + G H
+Amount of detail,Short,3,8,A-E (D E) + G
+Amount of detail,Medium,4,8,A-E (A C) + F H
+Amount of detail,Detailed,1,8,A-E (B)
+Dialogue with sounds,Together,6,8,A-E (A B D) + F G H
+Dialogue with sounds,Separate,2,8,A-E (C E)
+Box covered part of the apple,yes,8,8,A-E 5/5 + F G H
+Correct language menu first,yes,6,8,A-E 4/5 + F G
+Music wording,Instrument,0,8,A-E + F G H
+Music wording,Mood,3,8,A-E (C D) + G
+Music wording,Combined,5,8,A-E (A B E) + F H
+Reading effort (1-7),median 3.5,3.5,8,values [2 3 3 5 6] + [3 4 5]
+Consistency (1-7),median 4,4,8,values [3 3 3 4 4] + [5 6 5]
+Comfort (1-7),median 5,5,8,values [3 3 4 5 5] + [6 5 5]
+Control (1-7),median 5,5,8,values [3 4 5 5 6] + [6 5 5]

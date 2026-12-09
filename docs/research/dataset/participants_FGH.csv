@@ -1,0 +1,4 @@
+participant,age,reads,caption_language,interface_language,detail,text_size,caption_position,backdrop,urdu_font,auto_shortening,effort_1to7_low_is_good,comfort_1to7,consistency_1to7,control_1to7,box_covered_apple,correct_language_menu_first,fast_captions_missed_picture,music_wording
+F,30,English and Urdu,English,English,Medium,Large,Bottom,Translucent,Nastaliq,On,3,6,5,6,yes,yes,yes,Combined (instrument and mood)
+G,25,Urdu only,Urdu,Urdu,Short,Large,Top (sounds and dialogue together),Solid,Nastaliq,Off,4,5,6,5,yes,yes (chose by position),yes,Mood
+H,35,Urdu only,Urdu,Urdu,Medium,Extra large,Bottom,Solid,Naskh,Off (extra reading time on),5,5,5,5,yes,no (corrected with help),yes,Combined (instrument and mood)

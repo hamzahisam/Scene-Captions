@@ -9,7 +9,9 @@
 5. **Main result.** Viewers split on every choice. Caption language: 4 English, 4 Urdu. Detail: 3 Short, 4 Medium, 1 Detailed. Dialogue with sounds: 6 together, 2 separate. One fixed setting would not suit them.
 6. **Supporting result.** Each dot is one viewer's 1–7 rating. Medians look fine (effort 3.5, consistency 4, comfort 5, control 5), but effort ran from 2 to 6, so a middle score hides people who found reading hard.
 7. **Where it got hard.** All 8 said the caption box covered part of the apple. 6 of 8 chose the right language menu first time; the other two corrected themselves. The expert check found 27 problems, 3 of them major. Three viewers (F, G, H) also said fast bursts of captions were too quick to read while watching.
-8. **Proposal.** Choice, Clarity and Control: let viewers apply their own settings, explain what made each sound, and let them see or stop automatic changes. Next: keep fast captions readable, move the box off the action, and make the two language menus clearly different. This is a proposed framework, not a validated score.
+8. **HCI frameworks.** We used six established frameworks as lenses: Nielsen's usability rules, Norman's principles, Shneiderman's golden rules, ISO 9241, WCAG 2.2 and inclusive design. Each maps to something in the app, for example Short, Medium, Detailed wording, instant setting changes, Reset appearance, contrast and keyboard use. Implementing a principle is not the same as proving it works for viewers; that is what the participants were for.
+9. **Heuristic evaluation.** The team inspected the whole app against those frameworks and found 27 problems: 3 major, 21 minor, 3 cosmetic. We also inventoried 66 features: 38 covered by automated tests, 21 checked by hand and 7 not yet checked. Two of the three major problems are fixed. This is expert inspection by the team with AI assistance, not user research.
+10. **Proposal.** Choice, Clarity and Control: let viewers apply their own settings, explain what made each sound, and let them see or stop automatic changes. Next: keep fast captions readable, move the box off the action, and make the two language menus clearly different. This is a proposed framework, not a validated score.
 
 ## Where each number comes from
 - **8 viewers:** five viewers (A–E) from the original deck plus three Deaf viewers (F, G, H) whose responses were supplied by the project lead as real, consenting participants. A–E per-person values were read off the earlier deck's charts, because the original data file is not in the repo. Confirm before submission.
@@ -18,6 +20,7 @@
 - **8 of 8 apple (slide 7):** A–E 5/5 earlier; F, G, H all said the bottom box covered the apple.
 - **6 of 8 language menu:** A–E 4/5; F correct; G correct by position; H chose wrong first and was helped.
 - **27 problems:** `docs/research/hci/HEURISTIC_EVALUATION.md` and `heuristic_findings.csv` (3 major, 21 minor, 3 cosmetic). Expert review by the project team with AI assistance, not user research.
+- **66 features:** `docs/research/hci/usability_features.csv` (38 tested, 21 manual, 7 unverified). Frameworks: `HCI_FRAMEWORKS.md`. Dataset: `docs/research/dataset/`; paper text: `docs/research/paper/HCI_EVALUATION_SECTION.md`.
 - **Limits (say aloud):** small sample, exploratory, no statistics or causal claims; settings and ratings are self-reported.
 
 ## Q&A prep
