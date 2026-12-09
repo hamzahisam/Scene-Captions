@@ -62,7 +62,10 @@ export function VideoPlayer({ onClock, onDuration, source, data, urdu, recurrenc
   const focusDock=useCallback(()=>{const go=()=>{const el=dock.current;(el?.querySelector<HTMLElement>("input[type=radio]:checked")||el?.querySelector<HTMLElement>("select,input,button"))?.focus()};if(collapsedRef.current){toggleDock(false);setTimeout(go,60)}else go()},[toggleDock]);
   const soundControlsShown=soundSettingsAllowed&&condition!=="baseline"&&!!data?.cues.length;
   usePlayerShortcuts(frame,profile.shortcuts&&!surveyActive,profile.pageWideShortcuts&&!surveyActive,{soundControls:soundControlsShown,toggle:()=>void toggle(),seek:delta=>playback.seek((video.current?.currentTime||0)+delta,"keyboard"),settings:()=>{if(dockedRef.current){focusDock();return}setHelpOpen(false);setSettingsOpen(v=>!v)},original:(value,mode)=>{if(soundControlsShown)onOriginal(value,mode)},originalEnabled:showOriginal,amount:delta=>{if(!soundControlsShown)return;const detail=Math.max(1,Math.min(3,profile.detail+delta)) as 1|2|3;onApply({...profile,detail});setShortcutNotice({field:"detail",label:detailLabels[detail-1]})},size:delta=>{const sizes=["standard","large","extra-large"] as const;const size=sizes[Math.max(0,Math.min(2,sizes.indexOf(profile.size)+delta))];onApply({...profile,size});setShortcutNotice({field:"textSize",label:sizeLabels[size]})},fullscreen:()=>void playback.fullscreen(),sound:direction=>{const target=adjacentSound(data?.cues||[],video.current?.currentTime||0,direction);if(target!==null)playback.seek(target,"sound-navigation")},help:()=>{setSettingsOpen(false);setHelpOpen(true)},close:()=>{setHelpOpen(false);setSettingsOpen(false)}});
+  // Controls fade out after inactivity only while the film is playing; a paused film keeps them visible.
   const [controlsIdle, setControlsIdle] = useState(false);
+  const playingRef = useRef(playing); playingRef.current = playing;
+  const wakeControls = useRef<() => void>(() => {});
   useEffect(() => {
     const player = frame.current;
     if (!player) return;
@@ -72,9 +75,10 @@ export function VideoPlayer({ onClock, onDuration, source, data, urdu, recurrenc
       setControlsIdle(false);
       clearTimeout(timer);
       timer = setTimeout(() => {
-        if (!pointerDown && !player.querySelector(".video-controls :focus-visible")) setControlsIdle(true);
+        if (playingRef.current && !pointerDown && !player.querySelector(".video-controls :focus-visible")) setControlsIdle(true);
       }, 3000);
     };
+    wakeControls.current = activity;
     const press = () => { pointerDown = true; activity(); };
     const release = () => { pointerDown = false; activity(); };
     const events = ["pointermove", "pointerenter", "keydown", "input", "focusin", "focusout"] as const;
@@ -91,12 +95,14 @@ export function VideoPlayer({ onClock, onDuration, source, data, urdu, recurrenc
       window.removeEventListener("pointercancel", release);
     };
   }, [frame]);
+  // Pausing shows the controls at once; resuming gives them the usual three seconds before they fade.
+  useEffect(() => { wakeControls.current(); }, [playing]);
   const settingsHost=useRef<HTMLDivElement>(null);
   const settingsTrigger = isFull ? settingsButton : settingsBar;
   const settingsShown=docked?dockFocus:settingsOpen;const settingsSource=useRef<"participant"|"system">("participant");const previousSettings=useRef(false);useEffect(()=>{if(previousSettings.current!==settingsShown){onTelemetry({type:"settings",open:settingsShown,video_s:video.current?.currentTime||0,source:settingsSource.current});previousSettings.current=settingsShown;settingsSource.current="participant"}},[settingsShown,onTelemetry,video]);
   const mismatch=!!data&&duration>0&&Math.abs(duration-data.duration_seconds)>2;
   return <div className={`player-shell viewer-player${docked?" docked":""}${docked&&dockCollapsed?" dock-collapsed":""}`}><div className="player-main">
-    <div className={`video-frame ${controlsIdle ? "controls-idle" : ""} ${settingsOpen?"settings-open":""}`} ref={frame} role="region" aria-label={t("videoPlayer")} tabIndex={0}><div className="video-stage" inert={surveyActive || settingsOpen || helpOpen}>
+    <div className={`video-frame ${controlsIdle && playing ? "controls-idle" : ""}${settingsOpen?"settings-open":""}`} ref={frame} role="region" aria-label={t("videoPlayer")} tabIndex={0}><div className="video-stage" inert={surveyActive || settingsOpen || helpOpen}>
       <div className="viewer-picture">
       <video ref={video} src={source} poster={source.startsWith("blob:") ? undefined : poster} preload="metadata" playsInline
         aria-label={t("videoPlayer")} aria-describedby="video-description" tabIndex={-1}
@@ -121,7 +127,8 @@ export function VideoPlayer({ onClock, onDuration, source, data, urdu, recurrenc
       <Icon name="captions" size={22}/><span className="settings-bar-text"><strong>{t("captionSettings")}</strong>
         <small>{soundControlsShown && `${t(detailLabels[profile.detail-1])} · `}{t(sizeLabels[profile.size])}</small></span><Icon name="chevron" size={20}/>
     </button>}
-    {error && <p role="alert" className="inline-error">{t(error)}</p>}
+    {error && <div className="inline-error inline-error-row"><p role="alert">{t(error)}</p>
+      {error === "loadError" && <button type="button" className="retry-button" onClick={playback.retry}>{t("retry")}</button>}</div>}
     {mismatch && <p role="alert" className="inline-error">{t("timingError")}</p>}
     {!data && <p className="inline-notice">{t("noCaptions")}</p>}
     <div className="sr-only" role="status">{shortcutNotice && `${t(shortcutNotice.field)} · ${t(shortcutNotice.label)}`}</div>

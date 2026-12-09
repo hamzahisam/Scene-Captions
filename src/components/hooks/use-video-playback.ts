@@ -72,6 +72,8 @@ export function useVideoPlayback({ source, seekTo, onTime, onEvent }: {
 
   };
   function toggleMute() { if (video.current) { video.current.muted = !muted; setMuted(!muted); } }
+  // Reload the same source after a load failure; the load error clears and the play button shows loading until metadata arrives.
+  function retry() { const el = video.current; if (!el) return; setError(""); setReady(false); el.load(); frame.current?.focus(); }
   function changeRate(value: number) { setPlaybackRate(value); if (video.current) video.current.playbackRate = value; }
   const eventCallback=useRef(onEvent);eventCallback.current=onEvent;
   useEffect(()=>{let prior=false;const change=()=>{const enabled=document.fullscreenElement===frame.current||document.fullscreenElement===video.current;if(enabled!==prior){eventCallback.current({type:"fullscreen",video_s:video.current?.currentTime||0,enabled,source:fullscreenSource.current});prior=enabled;fullscreenSource.current="participant"}};const begin=()=>eventCallback.current({type:"fullscreen",video_s:video.current?.currentTime||0,enabled:true}),end=()=>eventCallback.current({type:"fullscreen",video_s:video.current?.currentTime||0,enabled:false,source:fullscreenSource.current});const el=video.current;document.addEventListener("fullscreenchange",change);el?.addEventListener("webkitbeginfullscreen",begin);el?.addEventListener("webkitendfullscreen",end);return()=>{document.removeEventListener("fullscreenchange",change);el?.removeEventListener("webkitbeginfullscreen",begin);el?.removeEventListener("webkitendfullscreen",end)}},[]);
@@ -81,5 +83,5 @@ export function useVideoPlayback({ source, seekTo, onTime, onEvent }: {
       await toggleFullscreen(frame.current,video.current);
     } catch { setError("fullscreenError"); }
   }
-  return { video, frame, clock, ended,pause,play,exitNativeFullscreen,time, duration, playing, muted, error, ready, waiting, playbackRate, events, toggle, seek, toggleMute, changeRate, fullscreen };
+  return { video, frame, clock, ended,pause,play,exitNativeFullscreen,time, duration, playing, muted, error, ready, waiting, playbackRate, events, toggle, seek, toggleMute, changeRate, fullscreen, retry };
 }

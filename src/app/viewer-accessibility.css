@@ -171,6 +171,15 @@ body:has(.watch-viewer) > .skip-link { display: none; }
   .viewer-player .video-controls { transition: none; }
 }
 
+/* Load error: message and a Try again action on one row; the button inherits the error colour so it suits the light and dark pages. */
+.viewer-player .inline-error-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.viewer-player .inline-error-row > p { margin: 0; flex: 1 1 16rem; }
+.viewer-player .inline-error-row .retry-button {
+  min-block-size: 2.75rem; padding: 0 1rem; border: 1px solid currentColor; border-radius: 8px;
+  background: transparent; color: inherit; font-weight: 600; cursor: pointer;
+}
+.viewer-player .inline-error-row .retry-button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+
 /* Resolve Urdu text direction without mirroring the surrounding layout. */
 .watch-viewer:lang(ur) :is(p, label, legend, summary, option, .settings-bar-text, .dock-toggle-label) {
   unicode-bidi: plaintext;

@@ -28,10 +28,12 @@ export function CaptionReadability({ profile, onApply }: { profile: CaptionProfi
         <option value="together">{language === "ur" ? "آوازوں کے ساتھ" : "Together with sounds"}</option>
         <option value="top">{t("top")}</option><option value="bottom">{t("bottom")}</option>
       </select>
-      <label htmlFor="urdu-font">{language === "ur" ? "اردو خط" : "Urdu font"}</label>
-      <select id="urdu-font" value={profile.urduFont} onChange={event => change("urduFont", event.target.value as CaptionProfile["urduFont"])}>
-        <option value="nastaliq">Nastaliq — نستعلیق</option><option value="naskh">Naskh — نسخ</option>
-      </select>
+      {profile.captionLanguage === "ur" && <>
+        <label htmlFor="urdu-font">{language === "ur" ? "اردو خط" : "Urdu font"}</label>
+        <select id="urdu-font" value={profile.urduFont} onChange={event => change("urduFont", event.target.value as CaptionProfile["urduFont"])}>
+          <option value="nastaliq">Nastaliq — نستعلیق</option><option value="naskh">Naskh — نسخ</option>
+        </select>
+      </>}
       <label><input type="checkbox" checked={profile.speakerLabels} onChange={event => change("speakerLabels", event.target.checked)} />{language === "ur" ? "تصدیق شدہ بولنے والوں کے نام" : "Reviewed speaker names"}</label>
       <label htmlFor="caption-width">{t("width")}</label>
       <select id="caption-width" value={profile.width} aria-describedby="caption-width-help"

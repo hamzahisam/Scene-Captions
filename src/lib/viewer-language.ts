@@ -58,6 +58,7 @@ const messages = {
   done: ["Done", "ہو گیا"],
   startError: ["Playback could not start. Try again.", "ویڈیو چل نہیں سکی۔ دوبارہ کوشش کریں۔"],
   loadError: ["The video could not load. Check your connection and try again.", "ویڈیو نہیں کھل سکی۔ اپنا انٹرنیٹ کنکشن دیکھ کر دوبارہ کوشش کریں۔"],
+  retry: ["Try again", "دوبارہ کوشش کریں"],
   fullscreenError: ["Fullscreen is unavailable in this browser.", "اس براؤزر میں فل اسکرین دستیاب نہیں۔"],
   leaveFullscreen: ["Leave fullscreen to answer the question.", "سوال کا جواب دینے کے لیے فل اسکرین سے نکلیں۔"],
   timingError: ["Caption timing does not match this video. Captions are hidden. The prepared track needs review.", "کیپشن کے اوقات اس ویڈیو سے نہیں ملتے۔ کیپشن چھپا دیے گئے ہیں۔ تیار شدہ ٹریک کا جائزہ درکار ہے۔"],

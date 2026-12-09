@@ -118,3 +118,8 @@ test("personalized viewer never marks a longer wording as shortened", () => {
   const [legacy] = resolveCaptionWindows({ ...data, cues: [cue] }, profile, "personalized");
   assert.equal(legacy.caption.text, cue.grid["1-2"]);
 });
+
+test("load error offers a retry action in both interface languages", () => {
+  assert.equal(viewerText("en", "retry"), "Try again");
+  assert.ok(viewerText("ur", "retry").length > 0 && viewerText("ur", "retry") !== viewerText("en", "retry"));
+});
