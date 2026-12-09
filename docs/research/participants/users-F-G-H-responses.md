@@ -116,9 +116,9 @@ Fast captions should stay up long enough, even if that means fewer of them. I'd 
 
 First time: the apple fell from the tree and thudded on the grass — clear straight away. For "A dull thud sounds" near the start, I thought the bird had flown off and knocked the branch. After the replay I saw the branch was empty and nothing fell, so I still don't know what made it.
 
-**28. Did you have enough time to finish reading the caption: all the words, some, none, or not sure?**
+**28. For the hair-dryer example, did you finish all, some or none of the words in Short, Medium, Medium with extra time and Detailed—or are you not sure?**
 
-Some. At Medium in the first viewing I read them all. At Detailed in the fast part, "Bird calls with chirps / Flapping sounds of wings" disappeared before I finished, and even shortened it was still too quick.
+All of Short. With Medium I caught some, but the extra-time version gave me enough time to finish. With Detailed I caught some and missed the end.
 
 **29. While reading the captions, did you miss anything happening in the picture?**
 
@@ -274,9 +274,9 @@ Simple Urdu everywhere, including the menus. I'd like the box to move away by it
 
 The apple fell from the tree and made a "dhap" on the ground; I got that right away. The first "دبی سی دھپ" I thought was the bird falling or hitting something. After the replay the bird just flew away and nothing fell, so I don't know — maybe something we can't see.
 
-**28. Did you have enough time to finish reading the caption: all the words, some, none, or not sure?**
+**28. For the hair-dryer example, did you finish all, some or none of the words in Short, Medium, Medium with extra time and Detailed—or are you not sure?**
 
-Some. In the first viewing at Medium I read most, but the two-line bird caption went before I finished. At Detailed I finished only some, and with shortening on more, but that two-line one was still too quick.
+Short went quickly; I’m not sure I finished every word. I read some of Medium. With more time I got further, but I’m still not sure I finished everything. Detailed was too much to finish.
 
 **29. While reading the captions, did you miss anything happening in the picture?**
 
@@ -432,9 +432,9 @@ Big letters in a box that covers less, maybe a thinner box. More time in fast pa
 
 The apple fell and hit the ground with a soft, heavy "dhap". For the first "دبی سی دھپ", I thought the bird had fallen. After the replay I saw it flew away, so the sound must be something else, and I don't know what.
 
-**28. Did you have enough time to finish reading the caption: all the words, some, none, or not sure?**
+**28. For the hair-dryer example, did you finish all, some or none of the words in Short, Medium, Medium with extra time and Detailed—or are you not sure?**
 
-Some. In the first viewing I read most of them. In the fast part at Detailed I couldn't finish, and the two-line bird caption went too soon even with shortening on.
+The bigger letters helped me see the words. Short was brief, so I’m not sure I finished it all. I read some of Medium and Detailed. Medium with more time was better, but I’m not sure I reached the end.
 
 **29. While reading the captions, did you miss anything happening in the picture?**
 

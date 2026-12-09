@@ -15,3 +15,13 @@ Reading effort (1-7),median 3.5,3.5,8,values [2 3 3 5 6] + [3 4 5]
 Consistency (1-7),median 4,4,8,values [3 3 3 4 4] + [5 6 5]
 Comfort (1-7),median 5,5,8,values [3 3 4 5 5] + [6 5 5]
 Control (1-7),median 5,5,8,values [3 4 5 5 6] + [6 5 5]
+Finished all words (hair-dryer example),Short,6,8,A-E 5/5 + F
+Finished all words (hair-dryer example),Medium,3,8,A-E 3/5; F G H some
+Finished all words (hair-dryer example),Medium + extra time,6,8,A-E 5/5 + F
+Finished all words (hair-dryer example),Detailed,1,8,A-E 1/5; F G H some
+Not sure if finished (hair-dryer example),Short,2,8,G H
+Not sure if finished (hair-dryer example),Medium + extra time,2,8,G H
+Preferred pace (cps),12,3,8,D + G H
+Preferred pace (cps),15,1,8,A
+Preferred pace (cps),17,3,8,B E + F
+Preferred pace (cps),20,1,8,C
