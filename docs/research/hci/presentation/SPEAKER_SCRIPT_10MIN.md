@@ -69,7 +69,7 @@ All eight answered the same questions. All of them preferred wording that names 
 
 ### 14. Usability features (by 7:10)
 
-We listed 66 usability features and traced each one to the code. Thirty-eight are covered by automated tests, twenty-one were checked by hand and seven are not yet verified. The labels here are a sample.
+These are the features viewers' feedback showed matter most. All eight wanted their choices remembered, found previews helpful and could switch automatic shortening off, though three needed help. They split on language and detail, so both are needed. And extra time helped: six finished Medium with it, against three without.
 
 ### 15. HCI frameworks (by 7:45)
 
@@ -89,7 +89,7 @@ Our proposal is Choice, Clarity and Control, as a way to evaluate caption tools.
 
 ## If you run late
 
-Cut slides 4, 6 and 14 to one sentence each. Keep slides 5 to 13 and slide 16 otherwise intact.
+Cut slides 4 and 6 to one sentence each. Keep slides 5 to 14 and slide 16 otherwise intact.
 
 ## Likely questions
 
