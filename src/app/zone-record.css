@@ -522,3 +522,27 @@ body:has(.watch-column) .workspace a,body:has(.watch-column) .film-library a,.rt
    Restore light-on-dark text inside the dark survey surface. */
 .survey-dialog{--sage:#dadadc;--muted:#c9c9cf}
 .survey-dialog fieldset:has(.survey-segments) .range-labels{color:#dadadc}
+
+/* Upload page */
+.upload-page{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+.upload-intro h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:8px 0 14px;color:var(--z7)}
+.upload-intro p{font-size:18px;line-height:1.55;color:var(--z5);max-width:60ch}
+.upload-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:32px 0;padding:0}
+.upload-steps li{display:grid;align-content:start;gap:4px;padding:16px;background:var(--z0);border:1px solid var(--z3);border-radius:8px}
+.upload-steps span{width:28px;height:28px;border-radius:50%;background:var(--z7);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.upload-steps b{font-size:16px;color:var(--z7)}.upload-steps small{font-size:14px;line-height:1.4;color:var(--z5)}
+.upload-card{display:grid;gap:20px;padding:24px;background:var(--z0);border:1px solid var(--z3);border-radius:10px}
+.upload-drop{display:grid;place-items:center;gap:10px;min-height:200px;padding:28px;border:2px dashed var(--z4);border-radius:10px;text-align:center;transition:border-color .2s,background .2s}
+.upload-drop.over{border-color:var(--mag);background:var(--mag-soft)}.upload-drop.has-file{border-style:solid;border-color:var(--z3)}
+.upload-drop p{margin:0;font-size:15px;color:var(--z5)}
+.upload-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.upload-input:focus-visible+.upload-choose,.upload-choose:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+.upload-choose{display:inline-flex;align-items:center;padding:0 22px;cursor:pointer}
+.upload-file{display:grid;gap:8px;justify-items:center}.upload-file b{font-size:17px;color:var(--z7);word-break:break-all}.upload-file span{font-size:14px;color:var(--z5)}
+.upload-options{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:center}
+.upload-options label{font-weight:600;color:var(--z7)}.upload-options select{min-height:44px}
+.upload-submit{justify-self:start;padding:0 28px}
+.upload-error{margin:0;color:var(--danger);font-weight:600}
+.upload-status{padding:16px;border:1px solid var(--z3);border-left:4px solid var(--mag);border-radius:8px;background:#fff;color:var(--z6);line-height:1.5}
+@media(max-width:640px){.upload-steps{grid-template-columns:1fr 1fr}.upload-options{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.upload-drop{transition:none}}
