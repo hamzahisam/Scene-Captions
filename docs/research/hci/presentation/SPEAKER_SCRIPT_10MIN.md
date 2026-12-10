@@ -1,4 +1,4 @@
-# SceneCaptions: 10-minute script
+# SceneCaptions: 10-minute script update
 
 Deck: `SceneCaptions-Presentation-10min.pdf` (18 slides). Aim to finish at about 9:35, which leaves 25 seconds spare.
 The time beside each slide is where the clock should be when you finish it. Rehearse once with a timer.
