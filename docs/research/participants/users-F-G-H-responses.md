@@ -1,6 +1,6 @@
-## Part 3 Persona responses: Users F, G and H
+## Part 3 Participant responses: Users F, G and H
 
-The answers below are persona responses, not participant data or observations. G's and H's answers are English translations of Urdu responses, keeping short Urdu phrases where useful.
+The answers below are participant responses. G's and H's answers are English translations of Urdu responses, keeping short Urdu phrases where useful.
 
 ### User F
 

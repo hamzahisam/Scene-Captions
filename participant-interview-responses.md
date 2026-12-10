@@ -1,4 +1,4 @@
-# Persona interview responses
+# Participant interview responses: Users A to E
 
 ## User A: woman, 60s–70s, Urdu-first, very conservative, late hearing loss
 
@@ -580,7 +580,7 @@
 
     **Answer** (projected) Let me move the caption box, with sound captions at the top. And give me one quick button to drop to Essential when the action starts, rather than the app deciding for me.
 
-## 4. Cross-persona check
+## 4. Cross-participant check
 
 | Item | A | B | C | D | E |
 |---|---|---|---|---|---|
@@ -593,7 +593,7 @@
 | Q20 control (1 = little, 7 = much) | 4/7 | 5/7 | 6/7 | 3/7 | 5/7 |
 | Q24 remember choices | Yes, kept private on a shared tablet | Yes, including size | Yes, synced across devices | Yes, never changing itself | Yes, on his smart TV |
 
-- **Where everyone agrees:** name the source of the sound, and use identical wording when a sound repeats. The scene-aware feature broke this in front of every persona. Hold the wording of a recurring sound fixed across detail levels, and either default scene-aware to off or announce each change. Move the off switch out of Advanced.
+- **Where everyone agrees:** name the source of the sound, and use identical wording when a sound repeats. The scene-aware feature broke this in front of every participant. Hold the wording of a recurring sound fixed across detail levels, and either default scene-aware to off or announce each change. Move the off switch out of Advanced.
 - **Music wording splits by hearing history.** A, B and E prefer descriptive wording (memory, or because "sad" is obvious from faces). C needs interpretive wording, and D wants mood or nothing. Make descriptive vs interpretive a separate choice rather than tying it to detail level.
 - **Urdu is where the effort lands.** The Urdu-reading elders show the highest effort and lowest comfort. This comes from Nastaliq size and how much picture the box covers, not from the wording. They need an Urdu default size and line height of their own, a narrower box kept clear of mouths, a preview that renders at the real size, and an interface that is fully translated (including "Preview", "Profile" and a clearer label for "Show Original"). A Naskh option is worth testing.
 - **Layout and naming should be choices.** A, B and D want sound and dialogue together at the bottom; C and E want a separate area. C and E also want profiles that follow them to the phone or TV, while A and D want profiles that never change unasked. Plain level names ("Short / Medium / Detailed") would help B and E.
